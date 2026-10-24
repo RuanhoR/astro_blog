@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "start": "astro dev",
     "check": "astro check",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build && pagefind --site dist/blog",
+    "deploy": "pnpm build && wrangler deploy",
     "preview": "astro preview",
     "astro": "astro",
     "type-check": "tsc --noEmit --isolatedDeclarations",
@@ -63,6 +64,7 @@
     "unist-util-visit": "5.0.0"
   },
   "devDependencies": {
+    "wrangler": "4.71.0",
     "@astrojs/ts-plugin": "1.10.6",
     "@biomejs/biome": "2.2.5",
     "@rollup/plugin-yaml": "4.1.2",

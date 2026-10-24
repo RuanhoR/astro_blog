@@ -1,7 +1,37 @@
+/**
+ * 博客 worker：静态资产挂在 hhh.我喜欢你.icu/blog 下。
+ *
+ * Astro 以 base=/blog、outDir=dist/blog 构建（见 astro.config.mjs），所以
+ * dist 里只有 dist/blog/** —— workers assets 按完整路径匹配文件，
+ * /blog/x 命中 dist/blog/x，不需要任何改写。
+ *
+ * route 比 lovehhh 的 hhh.xn--6qqu5mlulk7i.icu/* 更具体，/blog* 优先命中本
+ * worker；其余路径照旧走主站。没有 404.html（Astro 没配 404 页），
+ * not_found_handling 用 none 直接回 404。
+ *
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
 {
-  "name": "astro-blog",
-  "compatibility_date": "2026-03-01",
-  "assets": {
-    "directory": "./dist",
-  },
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "lovehhh-blog",
+	"compatibility_date": "2026-03-01",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "none"
+	},
+	"build": {
+		"watch_dir": "./src",
+		"command": "pnpm build"
+	},
+	"routes": [
+		{
+			"pattern": "hhh.xn--6qqu5mlulk7i.icu/blog",
+			"zone_name": "wei.qzz.io"
+		},
+		{
+			"pattern": "hhh.xn--6qqu5mlulk7i.icu/blog/*",
+			"zone_name": "wei.qzz.io"
+		}
+	]
 }

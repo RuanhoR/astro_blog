@@ -4,7 +4,7 @@ const robotsTxt = `
 User-agent: *
 Disallow: /_astro/
 
-Sitemap: ${new URL("sitemap-index.xml", import.meta.env.SITE || "https://blog.wei.qzz.io").href}
+Sitemap: ${new URL("sitemap-index.xml", (import.meta.env.SITE || "https://hhh.我喜欢你.icu") + (import.meta.env.BASE_URL || "/")).href}
 `.trim();
 
 export const GET: APIRoute = () => {

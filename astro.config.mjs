@@ -26,7 +26,13 @@ import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-cop
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://blog.wei.qzz.io/",
+	// 部署在 hhh.我喜欢你.icu/blog（lovehhh-blog worker 的静态资产）：
+	// base 让全站链接、资产引用都带上 /blog 前缀；outDir 也要落到
+	// dist/blog —— Cloudflare Workers assets 按完整路径匹配文件，
+	// /blog/x 必须真的有 dist/blog/x 才能命中。
+	site: "https://hhh.我喜欢你.icu",
+	base: "/blog",
+	outDir: "dist/blog",
 	trailingSlash: "never",
 	server: {
 		port: 1309

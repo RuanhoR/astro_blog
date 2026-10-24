@@ -1,9 +1,14 @@
 // @ts-check
 import pico from 'picocolors'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
-const msgPath = path.resolve('.git/COMMIT_EDITMSG')
+// 本仓库作为 lm0blog 的 submodule 后，.git 是指向 ../../.git/modules/blog
+// 的指针文件，COMMIT_EDITMSG 在那个 gitdir 里 —— 两种形态都要兼容。
+const gitFile = readFileSync('.git', 'utf-8').trim()
+const msgPath = existsSync('.git/COMMIT_EDITMSG')
+  ? path.resolve('.git/COMMIT_EDITMSG')
+  : path.resolve(gitFile.replace(/^gitdir: /, ''), 'COMMIT_EDITMSG')
 const msg = readFileSync(msgPath, 'utf-8').trim()
 
 const commitRE =
