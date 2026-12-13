@@ -90,3 +90,7 @@ FCL、Axolotl、HMCL、PCL 都有入口：
 - MCDownload 主站：[https://mcd.wei.qzz.io](https://mcd.wei.qzz.io)
 - execfile 工具镜像：[https://a.p.z.ruanhor.dpdns.org/cdn/d/execfile](https://a.p.z.ruanhor.dpdns.org/cdn/d/execfile)
 - VMware 下载站：[https://wei.qzz.io/vdownload](https://wei.qzz.io/vdownload)
+
+---
+
+> 使用大肥鱼（Deepseek v4.1 flash）辅助编写
