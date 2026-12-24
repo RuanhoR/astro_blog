@@ -25,7 +25,7 @@ export const LinkPresets: { [key in LinkPreset]: NavBarLink } = {
 	},
 	[LinkPreset.Stats]: {
 		name: i18n(I18nKey.stats),
-		url: 'https://cloud.umami.is/share/LXjNxtXmHncKseWs',
+		url: 'https://data.wei.qzz.io/share/blog',
 		external: true,
 	},
 }
